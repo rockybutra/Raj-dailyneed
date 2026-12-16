@@ -1,0 +1,99 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raj Dailyneed</title>
+<style>
+:root{--green:#126b43;--deep:#0b4930;--lime:#dff5e8;--ink:#17231b;--muted:#68776d;--line:#e4ece6;--cream:#f7faf7;--gold:#f7bd4b}
+*{box-sizing:border-box}
+body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(120deg,#0b4930,#168653);color:white;padding:14px max(18px,calc((100% - 1120px)/2));box-shadow:0 5px 20px #0b493022}
+header h2{font-size:22px;margin:0 0 2px;letter-spacing:-.4px}
+header .tagline{font-size:12px;color:#d6f4e2}
+main{max-width:1120px;margin:auto;padding:18px}
+.tabs{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 16px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #183c2410;position:sticky;top:8px;z-index:5}
+button{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:white;font-weight:700;cursor:pointer;transition:.18s}
+button:hover{filter:brightness(.94);transform:translateY(-1px)}
+button.alt{background:#f3f8f4;color:var(--green);border:1px solid #dce9df}
+button.red{background:#fff0ef;color:#a21d16}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d6e2d9;border-radius:11px;box-sizing:border-box;margin:6px 0 12px;background:#fff;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #a9dfbd;border-color:var(--green)}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;margin:12px 0;box-shadow:0 5px 22px #183c2408}
+.product{background:white;border:1px solid var(--line);border-radius:17px;padding:12px;margin:0;display:flex;flex-direction:column;box-shadow:0 5px 18px #183c2409;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 12px 26px #183c2415}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.pic{height:205px;background:linear-gradient(145deg,#f7faf7,#edf5ef);border-radius:13px;display:grid;place-items:center;font-size:54px;overflow:hidden;margin-bottom:12px}
+.pic img{width:100%;height:100%;object-fit:contain;padding:8px}
+.product b{font-size:15px;line-height:1.35}
+.product .product-action{margin-top:auto;padding-top:12px}
+.product .line-total{font-size:13px;color:var(--green);font-weight:800;margin-top:7px}
+.product-action .qty button{min-width:38px;padding:9px 12px}
+.product-action .qty{justify-content:flex-start}
+.muted{color:var(--muted);font-size:13px}
+.price{font-size:20px;color:var(--green);font-weight:850;margin:5px 0}
+.hidden{display:none}
+.pill{display:inline-flex;background:#e9f8ee;color:#126b43;padding:6px 11px;border-radius:30px;font-size:12px;font-weight:750}
+.qty{display:flex;align-items:center;gap:8px}
+label{font-weight:700;font-size:13px;color:#34463a}
+h2{font-size:20px;letter-spacing:-.3px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 26px;margin:4px 0 16px;background:linear-gradient(115deg,#0d5638,#1c965b);color:white;box-shadow:0 12px 30px #0b493026}
+.hero:after{content:"🛍️";position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:clamp(65px,12vw,125px);opacity:.95;filter:drop-shadow(0 8px 8px #073a2855)}
+.hero h1{font-size:clamp(25px,4vw,38px);line-height:1.12;max-width:620px;margin:0 0 10px;letter-spacing:-1px}
+.hero p{max-width:560px;color:#e1f6e9;margin:0 0 17px}
+.hero .pill{background:#fff;color:#126b43}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:13px;font-weight:700}
+.feature span{display:block;font-size:22px;margin-bottom:3px}
+.shop-tools{display:grid;grid-template-columns:1fr 210px;gap:12px;align-items:end}
+.shop-tools label{display:block}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
+.section-title h2{margin:0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#cartItems .panel{margin:8px 0}
+@media(max-width:620px){main{padding:12px}.tabs{top:4px;padding:8px;gap:6px}.tabs button{flex:1;padding:10px 8px;font-size:12px}.hero{padding:23px 18px}.hero:after{right:-5px;opacity:.25}.hero h1{max-width:90%}.features{gap:7px}.feature{padding:10px 5px;font-size:11px}.shop-tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px}.pic{height:155px}.price{font-size:18px}.panel{padding:14px}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<header><h2>🛒 Raj Dailyneed <span style="font-weight:400">And Colddrink</span></h2><div class="tagline">Jawahar Road, Akot · WhatsApp 9527921460</div></header><main>
+<div class="tabs"><button onclick="show('shop')">Customer Shop</button><button class="alt" onclick="show('cart')">Cart (<span id="count">0</span>)</button><button class="alt" onclick="show('admin')">Owner Admin</button><button class="alt" onclick="show('orders')">Orders</button></div>
+<section id="shop">
+<div class="hero"><h1>Roz ki zaroorat, ab ghar baithe!</h1><p>Snacks, biscuits, cold drinks aur daily-use products — Raj Dailyneed se aasani se order karein.</p><span class="pill">₹150+ par FREE DELIVERY</span></div>
+<div class="features"><div class="feature"><span>🚚</span>Quick Home Delivery</div><div class="feature"><span>🛍️</span>Shop Pickup</div><div class="feature"><span>💵</span>Cash on Delivery</div></div>
+<div class="panel"><div class="section-title"><h2>Apni pasand ke products</h2><span class="muted">Fresh deals, daily needs</span></div><div class="shop-tools"><div><label>Search products</label><input id="search" placeholder="Jaise wafers, biscuits..." oninput="render()"></div><div><label>Choose category</label><select id="filter" onchange="render()"><option>All</option><option>Haldiram</option><option>Balaji</option><option>Parle Biscuits</option><option>Cold Drinks</option><option>Bakery</option><option>Grocery</option><option>Other</option></select></div></div></div>
+<div class="section-title"><h2>Popular products</h2><span class="muted">Add items to your cart</span></div><div id="products" class="grid"></div></section>
+<section id="cart" class="hidden"><div class="panel"><h2>My Cart</h2><div id="cartItems"></div><div id="summary"></div></div><div class="panel"><h2>Checkout · COD</h2><label>Name</label><input id="customer" placeholder="Customer name"><label>Mobile (10 digits)</label><input id="phone" maxlength="10" placeholder="Mobile number"><label>Delivery</label><select id="delivery" onchange="document.getElementById('addrwrap').classList.toggle('hidden',this.value==='Pickup')"><option>Home delivery</option><option>Pickup</option></select><div id="addrwrap"><label>Address</label><textarea id="address" placeholder="Full address in Akot"></textarea></div><label>Payment</label><select><option>Cash on Delivery</option><option disabled>UPI (add later)</option></select><p class="muted">Order online save hoga. Payment: COD.</p><button onclick="place()">Place order</button><p id="msg" class="muted"></p></div></section>
+<section id="admin" class="hidden"><div class="panel"><h2>Owner Admin Login</h2><label>Email</label><input id="adminEmail" type="email" value="rockyzrockerz07@gmail.com"><label>Password</label><input id="adminPassword" type="password" placeholder="Apna Firebase password"><button onclick="adminLogin()">Login</button> <button class="alt" onclick="adminLogout()">Logout</button><p id="authMsg" class="muted">Admin login ke baad hi product aur orders manage kar sakte hain.</p></div><div id="adminTools" class="hidden"><div class="panel"><h2>Owner Admin · Add product</h2><input id="pid" type="hidden"><label>Product name</label><input id="pn" placeholder="Product name"><label>Category</label><select id="pc"><option>Haldiram</option><option>Balaji</option><option>Parle Biscuits</option><option>Cold Drinks</option><option>Bakery</option><option>Grocery</option><option>Other</option></select><label>Weight / size</label><input id="pw" placeholder="200 g / 500 ml"><div class="row"><div style="flex:1"><label>MRP ₹</label><input id="pm" type="number"></div><div style="flex:1"><label>Selling price ₹</label><input id="pp" type="number"></div><div style="flex:1"><label>Stock</label><input id="ps" type="number"></div></div><label>Photo (optional)</label><input id="photo" type="file" accept="image/*"><button onclick="saveProduct()">Save product</button> <button class="alt" onclick="clearForm()">Clear</button><p class="muted">Products Firebase database mein save honge. Photo upload abhi enabled nahi hai.</p></div><div class="panel"><h2>My catalogue</h2><div id="adminList"></div></div></div></section>
+<section id="orders" class="hidden"><div class="panel"><h2>Order management</h2><div id="orderList"></div></div></section>
+</main><script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBJlBmtU_TJwZP68mOP7X1cAhvDt9UT8aA",
+  authDomain: "raj-dailyneed.firebaseapp.com",
+  projectId: "raj-dailyneed",
+  storageBucket: "raj-dailyneed.firebasestorage.app",
+  messagingSenderId: "820861744234",
+  appId: "1:820861744234:web:687760f196897711960613",
+  measurementId: "G-FNF9ZLR1FY"
+};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore(), auth=firebase.auth();
+let products=[],cart=JSON.parse(localStorage.getItem('rd_cart')||'[]'),orders=[];
+function saveCart(){localStorage.setItem('rd_cart',JSON.stringify(cart))}
+function msg(t){document.getElementById('authMsg').textContent=t}
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='cart')cartRender();if(id==='admin'&&auth.currentUser)adminRender();if(id==='orders')orderRender()}
+function categoryName(v){return v==='Biscuits'?'Parle Biscuits':v||'Other'}
+async function loadProducts(){try{const snap=await db.collection('products').get();products=snap.docs.map(d=>{let x=d.data();return {id:d.id,name:x.name||'Product',cat:categoryName(x.category||x.cat),weight:x.weight||x.size||'',mrp:Number(x.mrp||x.price||0),price:Number(x.price||0),stock:Number(x.stock||0),emoji:x.emoji||'🛍️',image:x.image||'',active:x.active===true}});render();if(auth.currentUser)adminRender()}catch(e){document.getElementById('products').innerHTML='<p>Products load nahi hue. Firebase connection/rules check karein.</p>';console.error(e)}}
+function render(){let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;let a=products.filter(p=>p.active&&p.stock>0&&(f==='All'||p.cat===f)&&p.name.toLowerCase().includes(q));document.getElementById('products').innerHTML=a.map(p=>{let c=cart.find(x=>x.id===p.id);return `<div class="product"><div class="pic">${p.image?`<img src="${p.image}" alt="${p.name}">`:p.emoji}</div><b>${p.name}</b><div class="muted">${p.cat} · ${p.weight}</div><div class="price">₹${p.price}</div><div class="muted">${p.stock} available</div><div class="product-action">${c?`<div class="qty"><button class="alt" onclick="qty('${p.id}',-1)">−</button><b>${c.qty}</b><button class="alt" onclick="qty('${p.id}',1)" ${c.qty>=p.stock?'disabled':''}>＋</button></div><div class="line-total">${c.qty} × ₹${p.price} = ₹${c.qty*p.price}</div>`:`<button onclick="add('${p.id}')">＋ Add to cart</button>`}</div></div>`}).join('')||'<p>No products available.</p>';document.getElementById('count').textContent=cart.reduce((s,c)=>s+c.qty,0)}
+function add(id){let p=products.find(x=>x.id===id),c=cart.find(x=>x.id===id);if(!p)return;if(c){if(c.qty>=p.stock)return alert('Stock limit');c.qty++}else cart.push({id,qty:1});saveCart();render()}
+function qty(id,d){let c=cart.find(x=>x.id===id),p=products.find(x=>x.id===id);if(!c||!p)return;c.qty+=d;if(c.qty<1)cart=cart.filter(x=>x.id!==id);if(c&&c.qty>p.stock)c.qty=p.stock;saveCart();cartRender();render()}
+function cartRender(){let sub=cart.reduce((s,c)=>s+(products.find(p=>p.id===c.id)?.price||0)*c.qty,0),fee=sub===0||sub>=150?0:10;document.getElementById('cartItems').innerHTML=cart.map(c=>{let p=products.find(x=>x.id===c.id);return p?`<div class="row panel"><span>${p.name}<br>₹${p.price} × ${c.qty}</span><span class="qty"><button class="alt" onclick="qty('${p.id}',-1)">−</button>${c.qty}<button class="alt" onclick="qty('${p.id}',1)" ${c.qty>=p.stock?'disabled':''}>＋</button></span></div>`:''}).join('')||'Cart is empty';document.getElementById('summary').innerHTML=cart.length?`Subtotal ₹${sub} · Delivery ${fee?'₹'+fee:'FREE'} · <b>Total ₹${sub+fee}</b>`:''}
+async function place(){let n=document.getElementById('customer').value.trim(),ph=document.getElementById('phone').value.trim(),d=document.getElementById('delivery').value,ad=document.getElementById('address').value.trim();if(!cart.length||!n||!/^[0-9]{10}$/.test(ph)||(d==='Home delivery'&&!ad))return alert('Cart, name, valid mobile aur address check karein.');for(let c of cart){let p=products.find(p=>p.id===c.id);if(!p||p.stock<c.qty)return alert('Stock insufficient. Cart refresh karein.')};let sub=cart.reduce((s,c)=>s+products.find(p=>p.id===c.id).price*c.qty,0),fee=sub>=150?0:10;let order={id:String(Date.now()),name:n,phone:ph,delivery:d,address:ad,payment:'COD',items:cart.map(c=>({id:c.id,qty:c.qty,name:products.find(p=>p.id===c.id).name,price:products.find(p=>p.id===c.id).price})),total:sub+fee,status:'Confirmed'};try{await db.collection('orders').doc(order.id).set(order);cart=[];saveCart();cartRender();render();document.getElementById('msg').textContent='Order save ho gaya! Raj Dailyneed ko order mil gaya.';alert('Aapka order successfully place ho gaya.')}catch(e){console.error(e);alert('Order save nahi hua: '+e.message)}}
+async function adminLogin(){let email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;try{await auth.signInWithEmailAndPassword(email,password)}catch(e){msg('Login nahi hua: '+e.message)}}
+async function adminLogout(){try{await auth.signOut()}catch(e){msg(e.message)}}
+auth.onAuthStateChanged(user=>{let tools=document.getElementById('adminTools');tools.classList.toggle('hidden',!user);if(user){msg('Admin login successful.');adminRender();orderRender()}else{msg('Admin login karein.');document.getElementById('adminList').innerHTML='';document.getElementById('orderList').innerHTML='Admin login required.'}});
+function clearForm(){['pid','pn','pw','pm','pp','ps','photo'].forEach(x=>document.getElementById(x).value='')}
+async function saveProduct(){if(!auth.currentUser)return alert('Pehle admin login karein.');let id=document.getElementById('pid').value,n=document.getElementById('pn').value.trim(),mrp=+document.getElementById('pm').value,price=+document.getElementById('pp').value,stock=+document.getElementById('ps').value||0;if(!n||mrp<=0||price<=0||price>mrp)return alert('Name aur valid prices enter karein.');let cat=document.getElementById('pc').value;let old=products.find(x=>x.id===id);let data={name:n,category:cat==='Parle Biscuits'?'Biscuits':cat,weight:document.getElementById('pw').value,mrp,price,stock,emoji:old?.emoji||'🛍️',image:old?.image||'',active:old?.active??true};try{let ref=id?db.collection('products').doc(id):db.collection('products').doc();await ref.set(data);clearForm();await loadProducts();adminRender();alert('Product Firebase mein save ho gaya.')}catch(e){alert('Save nahi hua: '+e.message)}}
+function adminRender(){if(!auth.currentUser)return;document.getElementById('adminList').innerHTML=products.map(p=>`<div class="panel"><div class="row"><b>${p.name}</b><span>₹${p.price} · stock ${p.stock}</span></div><div class="row" style="margin-top:8px"><button class="alt" onclick="stock('${p.id}',-1)">−</button><button class="alt" onclick="stock('${p.id}',1)">＋</button><button class="alt" onclick="edit('${p.id}')">Edit</button><button class="red" onclick="hideProduct('${p.id}')">${p.active?'Hide':'Show'}</button><button class="red" onclick="del('${p.id}')">Delete</button></div></div>`).join('')||'No products yet.'}
+async function updateProduct(id,patch){if(!auth.currentUser)return alert('Admin login required');try{await db.collection('products').doc(id).update(patch);await loadProducts();adminRender()}catch(e){alert('Update failed: '+e.message)}}
+function stock(id,d){let p=products.find(x=>x.id===id);if(p)updateProduct(id,{stock:Math.max(0,p.stock+d)})}function hideProduct(id){let p=products.find(x=>x.id===id);if(p)updateProduct(id,{active:!p.active})}async function del(id){if(!auth.currentUser)return;if(confirm('Delete product?')){try{await db.collection('products').doc(id).delete();cart=cart.filter(c=>c.id!==id);saveCart();await loadProducts();adminRender()}catch(e){alert(e.message)}}}
+function edit(id){let p=products.find(x=>x.id===id);document.getElementById('pid').value=id;document.getElementById('pn').value=p.name;document.getElementById('pc').value=p.cat;document.getElementById('pw').value=p.weight;document.getElementById('pm').value=p.mrp;document.getElementById('pp').value=p.price;document.getElementById('ps').value=p.stock;window.scrollTo(0,0)}
+async function orderRender(){if(!auth.currentUser){document.getElementById('orderList').innerHTML='Admin login required.';return}try{let snap=await db.collection('orders').get();orders=snap.docs.map(d=>d.data()).sort((a,b)=>Number(b.id)-Number(a.id));document.getElementById('orderList').innerHTML=orders.map(o=>`<div class="panel"><b>Order #${String(o.id).slice(-6)} · ${o.status}</b><p>${o.name} · ${o.phone}<br>${o.delivery} ${o.address||''}</p>${(o.items||[]).map(i=>`${i.name} × ${i.qty}`).join('<br>')}<p><b>Total ₹${o.total} · ${o.payment}</b></p></div>`).join('')||'No orders yet.'}catch(e){document.getElementById('orderList').textContent='Orders load nahi hue: '+e.message}}
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);
+loadProducts();render();cartRender();
+</script></html>
